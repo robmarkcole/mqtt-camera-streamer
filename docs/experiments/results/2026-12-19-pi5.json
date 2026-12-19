@@ -1,0 +1,969 @@
+{
+  "schema_version": 1,
+  "measured_commit": "5536f434d1e9beee368085f68f629ff95ccd21d7",
+  "hardware": {
+    "model": "Raspberry Pi 5 Model B Rev 1.2",
+    "ram_gb": 4,
+    "kernel": "6.18.65+rpt-rpi-2712",
+    "debian": "13.8",
+    "governor": "ondemand"
+  },
+  "telemetry": {
+    "start_utc": "2026-12-19T15:26:29Z",
+    "end_utc": "2026-12-19T15:27:50Z",
+    "samples": 76,
+    "max_temperature_c": 64.45,
+    "max_fan_rpm": 2970,
+    "throttle_flags": [
+      "0x0"
+    ]
+  },
+  "plate_threads": 2,
+  "detection_tracking_4_threads": {
+    "schema_version": 1,
+    "onnx_threads": 4,
+    "lpr": "off",
+    "frames_per_run": 20,
+    "warmup_per_run": 3,
+    "repeats": 2,
+    "order": "forward, reverse on alternate repeats",
+    "config_sha256": "badf5c378f3d132395db7cec841a9d37468a98494637119ec2d5354212c9173d",
+    "source": "work/people-walking.mp4",
+    "source_sha256": "822671fb20ed13ef9ead91d1f3678863b5aa078dd3b2ed45953fda39a61c979d",
+    "models": [
+      {
+        "model": "yolox-nano.onnx",
+        "model_sha256": "6695650ad589605a45c7f75e34509d2a1fdebf820a6b613dc961f79c7af004e5",
+        "model_bytes": 3715036,
+        "quantization": null,
+        "median_fps": 14.064,
+        "median_frame_p95_ms": 80.9885,
+        "max_peak_rss_mib": 281.3,
+        "runs": [
+          {
+            "schema_version": 2,
+            "quantization": null,
+            "model_bytes": 3715036,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "yolox-6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+            "detector_family": "yolox",
+            "preset": null,
+            "measured_at": "2026-12-19T15:26:38.575224+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/people-walking.mp4",
+            "model": "yolox-nano.onnx",
+            "model_sha256": "6695650ad589605a45c7f75e34509d2a1fdebf820a6b613dc961f79c7af004e5",
+            "onnx_threads": 4,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "off",
+            "lpr_enabled": false,
+            "lpr_models": null,
+            "warmup_frames": 3,
+            "measured_frames": 20,
+            "source_exhausted": false,
+            "detector_load_ms": 49.101,
+            "plate_load_ms": null,
+            "elapsed_seconds": 1.507,
+            "pipeline_fps": 13.267,
+            "cpu_seconds": 3.933,
+            "cpu_core_equivalents": 2.609,
+            "peak_process_rss_mib": 281.3,
+            "health_before": {
+              "temperature_c": 47.4,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 50.15,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 20,
+                "mean_ms": 73.273,
+                "p50_ms": 66.981,
+                "p95_ms": 89.705,
+                "min_ms": 64.41,
+                "max_ms": 94.979
+              },
+              "tracking": {
+                "samples": 20,
+                "mean_ms": 2.096,
+                "p50_ms": 2.118,
+                "p95_ms": 2.266,
+                "min_ms": 1.81,
+                "max_ms": 2.274
+              },
+              "lpr_scan": null,
+              "frame_total": {
+                "samples": 20,
+                "mean_ms": 75.371,
+                "p50_ms": 69.056,
+                "p95_ms": 91.866,
+                "min_ms": 66.446,
+                "max_ms": 96.791
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          },
+          {
+            "schema_version": 2,
+            "quantization": null,
+            "model_bytes": 3715036,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "yolox-6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+            "detector_family": "yolox",
+            "preset": null,
+            "measured_at": "2026-12-19T15:27:17.401698+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/people-walking.mp4",
+            "model": "yolox-nano.onnx",
+            "model_sha256": "6695650ad589605a45c7f75e34509d2a1fdebf820a6b613dc961f79c7af004e5",
+            "onnx_threads": 4,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "off",
+            "lpr_enabled": false,
+            "lpr_models": null,
+            "warmup_frames": 3,
+            "measured_frames": 20,
+            "source_exhausted": false,
+            "detector_load_ms": 43.652,
+            "plate_load_ms": null,
+            "elapsed_seconds": 1.346,
+            "pipeline_fps": 14.861,
+            "cpu_seconds": 3.873,
+            "cpu_core_equivalents": 2.878,
+            "peak_process_rss_mib": 274.5,
+            "health_before": {
+              "temperature_c": 56.75,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 59.5,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 20,
+                "mean_ms": 65.244,
+                "p50_ms": 64.552,
+                "p95_ms": 67.997,
+                "min_ms": 64.208,
+                "max_ms": 70.447
+              },
+              "tracking": {
+                "samples": 20,
+                "mean_ms": 2.041,
+                "p50_ms": 2.037,
+                "p95_ms": 2.175,
+                "min_ms": 1.776,
+                "max_ms": 2.371
+              },
+              "lpr_scan": null,
+              "frame_total": {
+                "samples": 20,
+                "mean_ms": 67.289,
+                "p50_ms": 66.457,
+                "p95_ms": 70.111,
+                "min_ms": 66.241,
+                "max_ms": 72.573
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          }
+        ]
+      },
+      {
+        "model": "rfdetr-nano-int8-static.onnx",
+        "model_sha256": "49aab8e5af337c003afb447d81caad7a9cb19bbd4e030f2848e0d6be46e1db4a",
+        "model_bytes": 33922625,
+        "quantization": {
+          "mode": "static",
+          "precision": "mixed-fp32-int8",
+          "source_sha256": "2a5f36b0e0a255fb2074c75b91b17ecef1f3ae78e0cdcd4b2e2f7688945972ea",
+          "recipe": "rfdetr-1.12.1-linear-only"
+        },
+        "median_fps": 2.78,
+        "median_frame_p95_ms": 372.8165,
+        "max_peak_rss_mib": 439.3,
+        "runs": [
+          {
+            "schema_version": 2,
+            "quantization": {
+              "mode": "static",
+              "precision": "mixed-fp32-int8",
+              "source_sha256": "2a5f36b0e0a255fb2074c75b91b17ecef1f3ae78e0cdcd4b2e2f7688945972ea",
+              "recipe": "rfdetr-1.12.1-linear-only"
+            },
+            "model_bytes": 33922625,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "rfdetr-1.12.1",
+            "detector_family": "rfdetr",
+            "preset": null,
+            "measured_at": "2026-12-19T15:27:02.986468+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/people-walking.mp4",
+            "model": "rfdetr-nano-int8-static.onnx",
+            "model_sha256": "49aab8e5af337c003afb447d81caad7a9cb19bbd4e030f2848e0d6be46e1db4a",
+            "onnx_threads": 4,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "off",
+            "lpr_enabled": false,
+            "lpr_models": null,
+            "warmup_frames": 3,
+            "measured_frames": 20,
+            "source_exhausted": false,
+            "detector_load_ms": 327.847,
+            "plate_load_ms": null,
+            "elapsed_seconds": 7.237,
+            "pipeline_fps": 2.764,
+            "cpu_seconds": 22.782,
+            "cpu_core_equivalents": 3.148,
+            "peak_process_rss_mib": 439.3,
+            "health_before": {
+              "temperature_c": 47.95,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 58.4,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 20,
+                "mean_ms": 360.115,
+                "p50_ms": 355.987,
+                "p95_ms": 380.782,
+                "min_ms": 353.966,
+                "max_ms": 393.277
+              },
+              "tracking": {
+                "samples": 20,
+                "mean_ms": 1.729,
+                "p50_ms": 1.699,
+                "p95_ms": 1.828,
+                "min_ms": 1.62,
+                "max_ms": 1.839
+              },
+              "lpr_scan": null,
+              "frame_total": {
+                "samples": 20,
+                "mean_ms": 361.845,
+                "p50_ms": 357.674,
+                "p95_ms": 382.48,
+                "min_ms": 355.795,
+                "max_ms": 394.975
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          },
+          {
+            "schema_version": 2,
+            "quantization": {
+              "mode": "static",
+              "precision": "mixed-fp32-int8",
+              "source_sha256": "2a5f36b0e0a255fb2074c75b91b17ecef1f3ae78e0cdcd4b2e2f7688945972ea",
+              "recipe": "rfdetr-1.12.1-linear-only"
+            },
+            "model_bytes": 33922625,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "rfdetr-1.12.1",
+            "detector_family": "rfdetr",
+            "preset": null,
+            "measured_at": "2026-12-19T15:27:14.151413+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/people-walking.mp4",
+            "model": "rfdetr-nano-int8-static.onnx",
+            "model_sha256": "49aab8e5af337c003afb447d81caad7a9cb19bbd4e030f2848e0d6be46e1db4a",
+            "onnx_threads": 4,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "off",
+            "lpr_enabled": false,
+            "lpr_models": null,
+            "warmup_frames": 3,
+            "measured_frames": 20,
+            "source_exhausted": false,
+            "detector_load_ms": 333.404,
+            "plate_load_ms": null,
+            "elapsed_seconds": 7.154,
+            "pipeline_fps": 2.796,
+            "cpu_seconds": 22.725,
+            "cpu_core_equivalents": 3.177,
+            "peak_process_rss_mib": 437.3,
+            "health_before": {
+              "temperature_c": 52.9,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 60.6,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 20,
+                "mean_ms": 355.951,
+                "p50_ms": 354.331,
+                "p95_ms": 361.446,
+                "min_ms": 352.485,
+                "max_ms": 365.701
+              },
+              "tracking": {
+                "samples": 20,
+                "mean_ms": 1.726,
+                "p50_ms": 1.734,
+                "p95_ms": 1.829,
+                "min_ms": 1.607,
+                "max_ms": 1.842
+              },
+              "lpr_scan": null,
+              "frame_total": {
+                "samples": 20,
+                "mean_ms": 357.679,
+                "p50_ms": 356.082,
+                "p95_ms": 363.153,
+                "min_ms": 354.105,
+                "max_ms": 367.389
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          }
+        ]
+      }
+    ]
+  },
+  "every_frame_alpr_4_threads": {
+    "schema_version": 1,
+    "onnx_threads": 4,
+    "lpr": "every-frame",
+    "frames_per_run": 16,
+    "warmup_per_run": 3,
+    "repeats": 2,
+    "order": "forward, reverse on alternate repeats",
+    "config_sha256": "badf5c378f3d132395db7cec841a9d37468a98494637119ec2d5354212c9173d",
+    "source": "work/pi3/plate-video-pi4.mp4",
+    "source_sha256": "7c287de86d0f7adab277dfbfc9ec02e8592d988285b469a795193d69d6885370",
+    "models": [
+      {
+        "model": "yolox-nano.onnx",
+        "model_sha256": "6695650ad589605a45c7f75e34509d2a1fdebf820a6b613dc961f79c7af004e5",
+        "model_bytes": 3715036,
+        "quantization": null,
+        "median_fps": 6.757,
+        "median_frame_p95_ms": 152.0725,
+        "max_peak_rss_mib": 251.3,
+        "runs": [
+          {
+            "schema_version": 2,
+            "quantization": null,
+            "model_bytes": 3715036,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "yolox-6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+            "detector_family": "yolox",
+            "preset": null,
+            "measured_at": "2026-12-19T15:27:21.687223+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/pi3/plate-video-pi4.mp4",
+            "model": "yolox-nano.onnx",
+            "model_sha256": "6695650ad589605a45c7f75e34509d2a1fdebf820a6b613dc961f79c7af004e5",
+            "onnx_threads": 4,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "every-frame",
+            "lpr_enabled": true,
+            "lpr_models": {
+              "detector": "yolo-v9-t-384-license-plate-end2end",
+              "ocr": "cct-xs-v2-global-model"
+            },
+            "warmup_frames": 3,
+            "measured_frames": 16,
+            "source_exhausted": false,
+            "detector_load_ms": 43.945,
+            "plate_load_ms": 153.099,
+            "elapsed_seconds": 2.364,
+            "pipeline_fps": 6.768,
+            "cpu_seconds": 5.405,
+            "cpu_core_equivalents": 2.286,
+            "peak_process_rss_mib": 251.0,
+            "health_before": {
+              "temperature_c": 56.75,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 60.05,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 16,
+                "mean_ms": 54.79,
+                "p50_ms": 54.759,
+                "p95_ms": 55.211,
+                "min_ms": 54.326,
+                "max_ms": 56.045
+              },
+              "tracking": {
+                "samples": 16,
+                "mean_ms": 0.979,
+                "p50_ms": 0.969,
+                "p95_ms": 1.017,
+                "min_ms": 0.957,
+                "max_ms": 1.025
+              },
+              "lpr_scan": {
+                "samples": 16,
+                "mean_ms": 91.974,
+                "p50_ms": 91.936,
+                "p95_ms": 92.562,
+                "min_ms": 91.66,
+                "max_ms": 93.133
+              },
+              "frame_total": {
+                "samples": 16,
+                "mean_ms": 147.746,
+                "p50_ms": 147.61,
+                "p95_ms": 148.768,
+                "min_ms": 147.074,
+                "max_ms": 149.071
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          },
+          {
+            "schema_version": 2,
+            "quantization": null,
+            "model_bytes": 3715036,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "yolox-6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+            "detector_family": "yolox",
+            "preset": null,
+            "measured_at": "2026-12-19T15:27:44.554282+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/pi3/plate-video-pi4.mp4",
+            "model": "yolox-nano.onnx",
+            "model_sha256": "6695650ad589605a45c7f75e34509d2a1fdebf820a6b613dc961f79c7af004e5",
+            "onnx_threads": 4,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "every-frame",
+            "lpr_enabled": true,
+            "lpr_models": {
+              "detector": "yolo-v9-t-384-license-plate-end2end",
+              "ocr": "cct-xs-v2-global-model"
+            },
+            "warmup_frames": 3,
+            "measured_frames": 16,
+            "source_exhausted": false,
+            "detector_load_ms": 43.874,
+            "plate_load_ms": 126.852,
+            "elapsed_seconds": 2.372,
+            "pipeline_fps": 6.746,
+            "cpu_seconds": 5.569,
+            "cpu_core_equivalents": 2.348,
+            "peak_process_rss_mib": 251.3,
+            "health_before": {
+              "temperature_c": 61.15,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 62.25,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 16,
+                "mean_ms": 54.228,
+                "p50_ms": 54.677,
+                "p95_ms": 61.054,
+                "min_ms": 48.446,
+                "max_ms": 64.367
+              },
+              "tracking": {
+                "samples": 16,
+                "mean_ms": 0.964,
+                "p50_ms": 0.953,
+                "p95_ms": 1.019,
+                "min_ms": 0.93,
+                "max_ms": 1.019
+              },
+              "lpr_scan": {
+                "samples": 16,
+                "mean_ms": 93.044,
+                "p50_ms": 92.147,
+                "p95_ms": 97.284,
+                "min_ms": 91.882,
+                "max_ms": 97.796
+              },
+              "frame_total": {
+                "samples": 16,
+                "mean_ms": 148.238,
+                "p50_ms": 147.729,
+                "p95_ms": 155.377,
+                "min_ms": 141.595,
+                "max_ms": 163.171
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          }
+        ]
+      },
+      {
+        "model": "rfdetr-nano-int8-static.onnx",
+        "model_sha256": "49aab8e5af337c003afb447d81caad7a9cb19bbd4e030f2848e0d6be46e1db4a",
+        "model_bytes": 33922625,
+        "quantization": {
+          "mode": "static",
+          "precision": "mixed-fp32-int8",
+          "source_sha256": "2a5f36b0e0a255fb2074c75b91b17ecef1f3ae78e0cdcd4b2e2f7688945972ea",
+          "recipe": "rfdetr-1.12.1-linear-only"
+        },
+        "median_fps": 2.476,
+        "median_frame_p95_ms": 413.35749999999996,
+        "max_peak_rss_mib": 352.2,
+        "runs": [
+          {
+            "schema_version": 2,
+            "quantization": {
+              "mode": "static",
+              "precision": "mixed-fp32-int8",
+              "source_sha256": "2a5f36b0e0a255fb2074c75b91b17ecef1f3ae78e0cdcd4b2e2f7688945972ea",
+              "recipe": "rfdetr-1.12.1-linear-only"
+            },
+            "model_bytes": 33922625,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "rfdetr-1.12.1",
+            "detector_family": "rfdetr",
+            "preset": null,
+            "measured_at": "2026-12-19T15:27:31.065017+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/pi3/plate-video-pi4.mp4",
+            "model": "rfdetr-nano-int8-static.onnx",
+            "model_sha256": "49aab8e5af337c003afb447d81caad7a9cb19bbd4e030f2848e0d6be46e1db4a",
+            "onnx_threads": 4,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "every-frame",
+            "lpr_enabled": true,
+            "lpr_models": {
+              "detector": "yolo-v9-t-384-license-plate-end2end",
+              "ocr": "cct-xs-v2-global-model"
+            },
+            "warmup_frames": 3,
+            "measured_frames": 16,
+            "source_exhausted": false,
+            "detector_load_ms": 329.368,
+            "plate_load_ms": 128.695,
+            "elapsed_seconds": 6.475,
+            "pipeline_fps": 2.471,
+            "cpu_seconds": 20.329,
+            "cpu_core_equivalents": 3.14,
+            "peak_process_rss_mib": 350.6,
+            "health_before": {
+              "temperature_c": 56.75,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 63.35,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 16,
+                "mean_ms": 311.319,
+                "p50_ms": 308.649,
+                "p95_ms": 325.19,
+                "min_ms": 304.553,
+                "max_ms": 340.029
+              },
+              "tracking": {
+                "samples": 16,
+                "mean_ms": 1.148,
+                "p50_ms": 1.146,
+                "p95_ms": 1.191,
+                "min_ms": 1.108,
+                "max_ms": 1.2
+              },
+              "lpr_scan": {
+                "samples": 16,
+                "mean_ms": 92.187,
+                "p50_ms": 91.979,
+                "p95_ms": 93.082,
+                "min_ms": 91.633,
+                "max_ms": 93.46
+              },
+              "frame_total": {
+                "samples": 16,
+                "mean_ms": 404.657,
+                "p50_ms": 402.202,
+                "p95_ms": 419.299,
+                "min_ms": 397.652,
+                "max_ms": 434.619
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          },
+          {
+            "schema_version": 2,
+            "quantization": {
+              "mode": "static",
+              "precision": "mixed-fp32-int8",
+              "source_sha256": "2a5f36b0e0a255fb2074c75b91b17ecef1f3ae78e0cdcd4b2e2f7688945972ea",
+              "recipe": "rfdetr-1.12.1-linear-only"
+            },
+            "model_bytes": 33922625,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "rfdetr-1.12.1",
+            "detector_family": "rfdetr",
+            "preset": null,
+            "measured_at": "2026-12-19T15:27:40.390079+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/pi3/plate-video-pi4.mp4",
+            "model": "rfdetr-nano-int8-static.onnx",
+            "model_sha256": "49aab8e5af337c003afb447d81caad7a9cb19bbd4e030f2848e0d6be46e1db4a",
+            "onnx_threads": 4,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "every-frame",
+            "lpr_enabled": true,
+            "lpr_models": {
+              "detector": "yolo-v9-t-384-license-plate-end2end",
+              "ocr": "cct-xs-v2-global-model"
+            },
+            "warmup_frames": 3,
+            "measured_frames": 16,
+            "source_exhausted": false,
+            "detector_load_ms": 321.22,
+            "plate_load_ms": 126.612,
+            "elapsed_seconds": 6.449,
+            "pipeline_fps": 2.481,
+            "cpu_seconds": 20.417,
+            "cpu_core_equivalents": 3.166,
+            "peak_process_rss_mib": 352.2,
+            "health_before": {
+              "temperature_c": 58.95,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 64.45,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 16,
+                "mean_ms": 309.395,
+                "p50_ms": 308.982,
+                "p95_ms": 313.913,
+                "min_ms": 305.834,
+                "max_ms": 314.972
+              },
+              "tracking": {
+                "samples": 16,
+                "mean_ms": 1.134,
+                "p50_ms": 1.124,
+                "p95_ms": 1.188,
+                "min_ms": 1.112,
+                "max_ms": 1.21
+              },
+              "lpr_scan": {
+                "samples": 16,
+                "mean_ms": 92.51,
+                "p50_ms": 92.22,
+                "p95_ms": 93.802,
+                "min_ms": 92.09,
+                "max_ms": 94.033
+              },
+              "frame_total": {
+                "samples": 16,
+                "mean_ms": 403.042,
+                "p50_ms": 402.314,
+                "p95_ms": 407.416,
+                "min_ms": 399.297,
+                "max_ms": 408.429
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          }
+        ]
+      }
+    ]
+  },
+  "speed_thread_probe_2_threads": {
+    "schema_version": 1,
+    "onnx_threads": 2,
+    "lpr": "off",
+    "frames_per_run": 20,
+    "warmup_per_run": 3,
+    "repeats": 2,
+    "order": "forward, reverse on alternate repeats",
+    "config_sha256": "badf5c378f3d132395db7cec841a9d37468a98494637119ec2d5354212c9173d",
+    "source": "work/people-walking.mp4",
+    "source_sha256": "822671fb20ed13ef9ead91d1f3678863b5aa078dd3b2ed45953fda39a61c979d",
+    "models": [
+      {
+        "model": "yolox-nano.onnx",
+        "model_sha256": "6695650ad589605a45c7f75e34509d2a1fdebf820a6b613dc961f79c7af004e5",
+        "model_bytes": 3715036,
+        "quantization": null,
+        "median_fps": 13.503,
+        "median_frame_p95_ms": 75.69149999999999,
+        "max_peak_rss_mib": 274.2,
+        "runs": [
+          {
+            "schema_version": 2,
+            "quantization": null,
+            "model_bytes": 3715036,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "yolox-6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+            "detector_family": "yolox",
+            "preset": null,
+            "measured_at": "2026-12-19T15:27:47.619057+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/people-walking.mp4",
+            "model": "yolox-nano.onnx",
+            "model_sha256": "6695650ad589605a45c7f75e34509d2a1fdebf820a6b613dc961f79c7af004e5",
+            "onnx_threads": 2,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "off",
+            "lpr_enabled": false,
+            "lpr_models": null,
+            "warmup_frames": 3,
+            "measured_frames": 20,
+            "source_exhausted": false,
+            "detector_load_ms": 43.197,
+            "plate_load_ms": null,
+            "elapsed_seconds": 1.48,
+            "pipeline_fps": 13.515,
+            "cpu_seconds": 3.008,
+            "cpu_core_equivalents": 2.032,
+            "peak_process_rss_mib": 273.7,
+            "health_before": {
+              "temperature_c": 59.5,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 61.15,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 20,
+                "mean_ms": 71.957,
+                "p50_ms": 71.719,
+                "p95_ms": 73.331,
+                "min_ms": 71.268,
+                "max_ms": 74.124
+              },
+              "tracking": {
+                "samples": 20,
+                "mean_ms": 2.029,
+                "p50_ms": 2.016,
+                "p95_ms": 2.306,
+                "min_ms": 1.802,
+                "max_ms": 2.353
+              },
+              "lpr_scan": null,
+              "frame_total": {
+                "samples": 20,
+                "mean_ms": 73.988,
+                "p50_ms": 73.74,
+                "p95_ms": 75.612,
+                "min_ms": 73.154,
+                "max_ms": 75.928
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          },
+          {
+            "schema_version": 2,
+            "quantization": null,
+            "model_bytes": 3715036,
+            "detector_backend": "onnxruntime-direct",
+            "helpers_source": "yolox-6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+            "detector_family": "yolox",
+            "preset": null,
+            "measured_at": "2026-12-19T15:27:50.605784+00:00",
+            "platform": {
+              "system": "Linux",
+              "machine": "aarch64",
+              "python": "3.12.16"
+            },
+            "versions": {
+              "supervision": "0.32.0",
+              "trackers": "2.7.0",
+              "onnxruntime": "1.32.0",
+              "fast-alpr": "0.4.0",
+              "numpy": "2.5.5",
+              "opencv-python-headless": "5.1.0.95",
+              "av": "19.0.2"
+            },
+            "source": "work/people-walking.mp4",
+            "model": "yolox-nano.onnx",
+            "model_sha256": "6695650ad589605a45c7f75e34509d2a1fdebf820a6b613dc961f79c7af004e5",
+            "onnx_threads": 2,
+            "configured_max_fps": 2.0,
+            "lpr_mode": "off",
+            "lpr_enabled": false,
+            "lpr_models": null,
+            "warmup_frames": 3,
+            "measured_frames": 20,
+            "source_exhausted": false,
+            "detector_load_ms": 43.805,
+            "plate_load_ms": null,
+            "elapsed_seconds": 1.482,
+            "pipeline_fps": 13.491,
+            "cpu_seconds": 3.029,
+            "cpu_core_equivalents": 2.043,
+            "peak_process_rss_mib": 274.2,
+            "health_before": {
+              "temperature_c": 58.4,
+              "throttle_hex": "0x0"
+            },
+            "health_after": {
+              "temperature_c": 60.05,
+              "throttle_hex": "0x0"
+            },
+            "stages": {
+              "source_and_detection": {
+                "samples": 20,
+                "mean_ms": 72.103,
+                "p50_ms": 71.768,
+                "p95_ms": 73.498,
+                "min_ms": 71.3,
+                "max_ms": 75.753
+              },
+              "tracking": {
+                "samples": 20,
+                "mean_ms": 2.016,
+                "p50_ms": 2.012,
+                "p95_ms": 2.144,
+                "min_ms": 1.791,
+                "max_ms": 2.299
+              },
+              "lpr_scan": null,
+              "frame_total": {
+                "samples": 20,
+                "mean_ms": 74.121,
+                "p50_ms": 73.806,
+                "p95_ms": 75.771,
+                "min_ms": 73.264,
+                "max_ms": 77.836
+              }
+            },
+            "scope": "capture/decode + detector preprocessing/inference/postprocessing + tracking + optional plate scans; no MQTT, JPEG encoding, recording, RTSP output, annotations, or application rate limit"
+          }
+        ]
+      }
+    ]
+  }
+}

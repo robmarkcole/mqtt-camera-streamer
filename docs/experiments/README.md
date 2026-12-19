@@ -1,7 +1,7 @@
 # Model and runtime experiment record
 
-Recorded on 2026-11-22. The experiments below ran on 2026-11-21; they are retained
-as evidence, not additional supported presets. Current setup is [Speed and
+The original candidate tests ran on 2026-11-21. The records below include
+follow-up benchmarks on the Pi 3 and Pi 5. Current setup is [Speed and
 Accuracy](../models.md). Historical recommendations in individual reports describe
 the decision at that time.
 
@@ -52,6 +52,7 @@ its mAP50–95 was slightly lower than FP32.
 | YOLOX Nano/Tiny export parity, native Pi and accuracy checks | [YOLOX FP32](yolox-fp32.md) | [YOLOX report](results/2026-11-21-yolox-fp32.json) |
 | YOLOX INT8 calibration, speed, quality and end-to-end checks | [YOLOX INT8](yolox-int8.md) | [YOLOX INT8 report](results/2026-11-21-yolox-int8.json) |
 | Merged default branch on a 1 GB Pi 3, power-limited preset comparison and live MQTT checks | [Pi 3 setup and benchmarks](pi3.md) | [Pi 3 report](results/2026-11-22-pi3.json) |
+| Pi 5 (4 GB) preset comparison, every-frame OCR and Speed thread probe | [Pi 5 benchmarks](pi5.md) | [Pi 5 report](results/2026-12-19-pi5.json) |
 | Pi 3 production MQTT + RTSP preview, with plate recognition off | [Simultaneous RTSP/MQTT validation](pi3-rtsp.md) | [RTSP report](results/2026-11-22-pi3-rtsp.json) |
 
 Raw reports retain model/checkpoint/calibration hashes, software versions,

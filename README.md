@@ -194,27 +194,27 @@ consensus, exact watchlist matching and cooldown prevent repeated plate triggers
 
 ## Benchmark
 
-The original preset comparison was measured on a **Raspberry Pi 4
-Model B (4 GB)** running 64-bit Debian 13.6, with four ONNX Runtime CPU threads.
-They are short tests on a shared machine, not performance guarantees for every
-Pi or workload. The reported mAP scores were evaluated separately on the
-development computer using a small diagnostic dataset. See the
-[comparison table and test conditions](docs/experiments/README.md#latest-matched-comparison).
-Separate [Raspberry Pi 3 setup and benchmarks](docs/experiments/pi3.md) record a
-1 GB board with active undervoltage/throttling; those power-limited results are
-not a promise of performance on other Pi 3 installations.
+The [Raspberry Pi 5 benchmarks](docs/experiments/pi5.md) use the same
+recordings and detector models as the [Pi 4 comparison](docs/experiments/README.md#latest-matched-comparison)
+and [Pi 3 benchmarks](docs/experiments/pi3.md). Each cell shows median
+frames per second across two runs with four detector threads and two
+plate-model threads.
 
-| Preset | Pi 3 detection + tracking FPS | Pi 4 detection + tracking FPS | Pi 3 every-frame OCR FPS | Pi 4 every-frame OCR FPS |
-| --- | ---: | ---: | ---: | ---: |
-| Speed — YOLOX Nano FP32 | 1.49 | 4.33 | 0.56 | 1.75 |
-| Accuracy — RF-DETR Nano static INT8 | 0.25 | 0.65 | 0.23 | 0.57 |
+| Preset | Workload | Pi 3 (1 GB) | Pi 4 (4 GB) | Pi 5 (4 GB) |
+| --- | --- | ---: | ---: | ---: |
+| Speed — YOLOX Nano FP32 | Detection + tracking | 1.49 | 4.33 | **14.06** |
+| Accuracy — RF-DETR Nano static INT8 | Detection + tracking | 0.25 | 0.65 | **2.78** |
+| Speed — YOLOX Nano FP32 | Every-frame OCR | 0.56 | 1.75 | **6.76** |
+| Accuracy — RF-DETR Nano static INT8 | Every-frame OCR | 0.23 | 0.57 | **2.48** |
 
-This comparison uses four detector threads, two plate-model threads and identical
-model/recording hashes, with medians of two runs. The Pi 4 has 4 GB RAM; the Pi 3
-has 1 GB. Power conditions and background workloads differ. A separate two-thread
-Speed probe reached **1.89 detection + tracking FPS** on the Pi 3, so its live
-service uses two detector threads, a 1 FPS cap and plate scans every five seconds.
-Every-frame OCR above is a separate workload, not the live service's frame rate.
+The Pi 3 experienced undervoltage and throttling. Software versions and
+background workloads varied across boards. These short runs exclude MQTT
+and media output. The separate mAP measurements used a small diagnostic
+dataset on the development computer.
+
+With two detector threads, Speed reached **13.50 FPS** on the Pi 5 and
+**1.89 FPS** on the Pi 3 for detection and tracking. The Pi 3 live service
+uses two detector threads, a 1 FPS cap and plate scans every five seconds.
 
 Use a representative recording to compare machines without opening a webcam or
 requiring an MQTT broker:

@@ -1,0 +1,61 @@
+# Raspberry Pi 5 benchmarks
+
+On 2026-12-19, the 4 GB Raspberry Pi 5 Model B Rev 1.2 reached **14.06 FPS**
+with Speed and **2.78 FPS** with Accuracy for detection and tracking.
+Those rates are about 3.2× and 4.3× the respective [Pi 4 results](README.md#latest-matched-comparison).
+The boards used the same recordings and detector artifacts, but software
+revisions and background workloads differed.
+
+| Workload | Detector threads | Run 1 FPS | Run 2 FPS | Median FPS | Frame p95 (ms) | Peak RSS (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Speed, detection + tracking | 4 | 13.267 | 14.861 | 14.06 | 81.0 | 281.3 |
+| Accuracy, detection + tracking | 4 | 2.764 | 2.796 | 2.78 | 372.8 | 439.3 |
+| Speed, every-frame OCR | 4 | 6.768 | 6.746 | 6.76 | 152.1 | 251.3 |
+| Accuracy, every-frame OCR | 4 | 2.471 | 2.481 | 2.48 | 413.4 | 352.2 |
+| Speed, detection + tracking | 2 | 13.515 | 13.491 | 13.50 | 75.7 | 274.2 |
+
+Frame p95 is the median of the two run-level 95th percentiles. Peak RSS
+is the higher process memory peak. The two-thread Speed result falls within
+the spread of the four-thread runs. These short tests give little reason
+to change the two-thread default for Speed.
+
+The Pi ran 64-bit Debian 13.8 with the ondemand CPU governor and automatic
+fan control. Across 76 samples taken roughly once per second, CPU temperature
+peaked at 64.45°C and fan speed reached 2,970 RPM. All samples and run
+endpoints reported `get_throttled=0x0`.
+
+## How to reproduce the runs
+
+Use commit `5536f43` with the locked runtime dependencies, both preset ONNX
+artifacts and their manifests, and the pretrained plate models named in
+`config/onnx.yml`. The [JSON report](results/2026-12-19-pi5.json) includes
+recording and detector SHA-256 hashes, package versions, individual timings
+and power flags. Supply local copies of the two recordings at the paths below.
+The plate recording is the Pi 4 reference copy.
+
+```sh
+uv sync --locked --no-dev
+speed=models/yolox-nano/yolox-nano.onnx
+accuracy=models/rfdetr-nano/rfdetr-nano-int8-static.onnx
+compare() {
+  .venv/bin/python scripts/benchmark_models.py --warmup 3 --repeats 2 "$@"
+}
+compare --models "$speed" "$accuracy" --source work/people-walking.mp4 \
+  --frames 20 --output-dir detection
+compare --models "$speed" "$accuracy" --source work/pi3/plate-video-pi4.mp4 \
+  --frames 16 --lpr every-frame --output-dir ocr
+compare --models "$speed" --source work/people-walking.mp4 \
+  --frames 20 --onnx-threads 2 --output-dir probe
+```
+
+Each run starts a fresh process and discards three warmup frames. The two
+presets run in forward then reverse order. The main comparisons use four
+detector threads and two plate-model threads. The two-thread Speed probe
+runs last, so temperature and run order can affect the comparison.
+
+The pipeline includes video decoding, detection and tracking. The OCR runs
+also scan every frame for plates. The recordings differ between workloads,
+so the FPS difference cannot isolate the cost of OCR. The benchmark excludes
+rate caps, MQTT, annotation, JPEG encoding, storage and RTSP. It measures
+short-run throughput. Live camera performance and model accuracy were
+outside the scope of this test.
