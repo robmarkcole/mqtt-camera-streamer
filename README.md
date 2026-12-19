@@ -257,6 +257,13 @@ Software versions and background workloads differed across boards. See the
 [Pi 5 measurements](docs/experiments/pi5.md) and [Pi 4 comparison](docs/experiments/README.md#latest-matched-comparison)
 for protocols and results.
 
+### Measure Home Assistant to Pi latency
+
+The [two-host latency probe](docs/experiments/ha-pi-latency.md) requests a
+snapshot from an existing Home Assistant camera, sends the compressed image
+directly to a separate Pi running RF-DETR Nano and waits for the matching test
+event on the Home Assistant event bus. It needs no MQTT broker.
+
 ### Benchmark your own recording
 
 Use a representative recording to compare machines without opening a webcam or
