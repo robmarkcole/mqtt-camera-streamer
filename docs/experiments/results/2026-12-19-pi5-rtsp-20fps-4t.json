@@ -1,0 +1,89 @@
+{
+  "start_utc": "2026-12-19T16:05:09.530027+00:00",
+  "duration_seconds": 60,
+  "revision": "5536f434d1e9beee368085f68f629ff95ccd21d7",
+  "hardware": "Raspberry Pi 5 Model B Rev 1.2, 4 GB, Alcor USB webcam",
+  "config": {
+    "base": "deploy/pi.yml",
+    "capture": "640x480 YUYV",
+    "preset": "speed",
+    "onnx_threads": 4,
+    "max_fps": 20,
+    "tracking": true,
+    "hold_seconds": 10,
+    "lpr": false,
+    "storage": false,
+    "transport": "both",
+    "annotate": true,
+    "interval_seconds": 1,
+    "jpeg_quality": 80,
+    "max_width": 640,
+    "rtsp_fps": 20
+  },
+  "scope": "Local Mosquitto 2.0.21 and authenticated MediaMTX 1.21.4 over loopback TCP. Reader on Pi. No Home Assistant or LAN delivery test.",
+  "mqtt": {
+    "predictions": 894,
+    "states": 894,
+    "sequence_gaps": 0,
+    "processing_ms": {
+      "p50": 57.6,
+      "p95": 64.235,
+      "max": 70.5,
+      "min": 53.1
+    },
+    "prediction_interval_s": {
+      "p50": 0.066,
+      "p95": 0.074,
+      "max": 0.079
+    },
+    "jpeg_count": 58,
+    "jpeg_size": "640x480",
+    "jpeg_interval_s": {
+      "p50": 1.035,
+      "p95": 1.063,
+      "max": 1.068
+    },
+    "jpeg_bytes": 1696057,
+    "processing_over_50ms_count": 894
+  },
+  "rtsp": {
+    "decoded_frames": 1193,
+    "codec": "H.264",
+    "size": "640x480",
+    "arrival_interval_s": {
+      "p50": 0.051,
+      "p95": 0.092,
+      "max": 0.111
+    },
+    "pts_interval_s": {
+      "p50": 0.05,
+      "p95": 0.05,
+      "max": 0.05
+    },
+    "pts_span_s": 59.6,
+    "monotonic_pts": true,
+    "pts_gaps_over_50ms": 0
+  },
+  "processes": {
+    "broker": {
+      "mean_cpu_percent_one_core": 0.18,
+      "max_sampled_rss_mib": 7.1
+    },
+    "rtsp": {
+      "mean_cpu_percent_one_core": 1.82,
+      "max_sampled_rss_mib": 41.6
+    },
+    "camera": {
+      "mean_cpu_percent_one_core": 264.21,
+      "max_sampled_rss_mib": 234.8
+    }
+  },
+  "health": {
+    "samples": 61,
+    "max_temp_c": 68.3,
+    "max_fan_rpm": 5069,
+    "flags": [
+      "throttled=0x0"
+    ]
+  }
+}

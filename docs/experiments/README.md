@@ -1,7 +1,7 @@
 # Model and runtime experiment record
 
-Recorded on 2026-11-22. The experiments below ran on 2026-11-21; they are retained
-as evidence, not additional supported presets. Current setup is [Speed and
+The original candidate tests ran on 2026-11-21. The records below include
+follow-up benchmarks on the Pi 3 and Pi 5. Current setup is [Speed and
 Accuracy](../models.md). Historical recommendations in individual reports describe
 the decision at that time.
 
@@ -51,6 +51,15 @@ its mAP50–95 was slightly lower than FP32.
 | RF-DETR FP32, static INT8 and rejected dynamic INT8 | [RF-DETR quantization](rfdetr-int8.md) | [RF-DETR report](results/2026-11-21-rfdetr-int8.json) |
 | YOLOX Nano/Tiny export parity, native Pi and accuracy checks | [YOLOX FP32](yolox-fp32.md) | [YOLOX report](results/2026-11-21-yolox-fp32.json) |
 | YOLOX INT8 calibration, speed, quality and end-to-end checks | [YOLOX INT8](yolox-int8.md) | [YOLOX INT8 report](results/2026-11-21-yolox-int8.json) |
+| Merged default branch on a 1 GB Pi 3, power-limited preset comparison and live MQTT checks | [Pi 3 setup and benchmarks](pi3.md) | [Pi 3 report](results/2026-11-22-pi3.json) |
+| Pi 5 (4 GB) preset comparison, every-frame OCR and Speed thread probe | [Pi 5 benchmarks](pi5.md) | [Pi 5 report](results/2026-12-19-pi5.json) |
+| Pi 5 live webcam with MQTT snapshots and RTSP | [One-minute output test](pi5.md#live-mqtt-and-rtsp-benchmark) | [Pi 5 live report](results/2026-12-19-pi5-rtsp.json) |
+| Pi 5 live detection and RTSP at 5 FPS with MQTT | [Comparison with the original settings](pi5.md#live-detection-and-rtsp-at-5-fps) | [5 FPS report](results/2026-12-19-pi5-rtsp-5fps.json) |
+| Pi 5 live detection and RTSP at 10 FPS with MQTT | [Comparison with 5 FPS](pi5.md#live-detection-and-rtsp-at-10-fps) | [10 FPS report](results/2026-12-19-pi5-rtsp-10fps.json) |
+| Pi 5 live detection and RTSP at 15 FPS with MQTT | [Comparison with 10 FPS](pi5.md#live-detection-and-rtsp-at-15-fps) | [15 FPS report](results/2026-12-19-pi5-rtsp-15fps.json) |
+| Pi 5 live detection and RTSP at 20 FPS with MQTT | [Comparison with 15 FPS](pi5.md#live-detection-and-rtsp-at-20-fps) | [20 FPS report](results/2026-12-19-pi5-rtsp-20fps.json) |
+| Pi 5 live MQTT and RTSP at 20 FPS with four ONNX threads | [Thread comparison](pi5.md#two-versus-four-onnx-threads-at-20-fps) | [Four-thread report](results/2026-12-19-pi5-rtsp-20fps-4t.json) |
+| Pi 3 production MQTT + RTSP preview, with plate recognition off | [Simultaneous RTSP/MQTT validation](pi3-rtsp.md) | [RTSP report](results/2026-11-22-pi3-rtsp.json) |
 
 Raw reports retain model/checkpoint/calibration hashes, software versions,
 individual runs, temperature/throttling, memory, diagnostic scores, export parity

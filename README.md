@@ -1,34 +1,27 @@
 # mqtt-camera-streamer
 
-The goal is simple: make useful camera data available over MQTT with as little
-setup, code and as few dependencies as practical, using hardware you already
-have. Configure a broker and camera, then run one headless Python process—no
-GPU, accelerator or separate inference server required. Keep the core small;
-tracking, plate recognition, RTSP and recording build on shared libraries rather
-than adding a separate service for each feature.
+Turn a USB webcam or RTSP source into Home Assistant presence sensors,
+object counts, vehicle events and annotated snapshots over MQTT. One headless
+Python process runs detection and tracking locally on the CPU. Add an RTSP
+preview, plate recognition or recording as needed.
 
-Turn a USB webcam or RTSP source into Home Assistant detections, vehicle events
-and local license-plate recognition. Configure an MQTT broker, choose a camera
-and run one headless Python process on available CPU hardware.
+**Raspberry Pi 5 (4 GB)** is the performance baseline. For a 640×480 webcam,
+start with the Speed preset, two ONNX threads and a 10 FPS target for both
+detection and RTSP. This delivered 9.98 FPS for each in a one-minute local
+test with MQTT enabled. See the [Pi 5 settings and Pi 3/4 comparison](#benchmark).
 
 | Preset | Model | Purpose |
 | --- | --- | --- |
 | **Speed** (default) | YOLOX Nano FP32 | Faster detection on a Raspberry Pi |
 | **Accuracy** | RF-DETR Nano static INT8 | Higher measured detection accuracy |
 
-[Supervision](https://supervision.roboflow.com/) provides boxes and annotations;
-[Roboflow ByteTrack](https://trackers.roboflow.com/develop/trackers/bytetrack/)
-confirms and associates tracks, and this project's configurable holds stabilise
-presence. [FastALPR](https://github.com/ankandrew/fast-alpr) provides optional local
-plate detection/OCR and watched-plate matching.
-[Home Assistant's built-in MQTT integration](https://www.home-assistant.io/integrations/mqtt/)
-supplies the camera and sensor entities used by dashboards and automations.
-The Pi runtime uses **42 locked packages, without PyTorch/TorchVision**;
-these features add no new runtime dependency.
-
-Sparse annotated JPEGs over MQTT keep the original simple setup. RTSP and bounded,
-file-backed recording are optional. Model preparation stays on a development
-computer; the Pi runs ONNX Runtime CPU.
+[Supervision](https://supervision.roboflow.com/) draws annotations and
+[ByteTrack](https://trackers.roboflow.com/develop/trackers/bytetrack/) tracks
+objects across frames. [FastALPR](https://github.com/ankandrew/fast-alpr)
+adds optional plate recognition and watchlist matching. Home Assistant's
+[MQTT integration](https://www.home-assistant.io/integrations/mqtt/)
+discovers the camera and sensors. Prepare models on a development computer
+and run them on the Pi with ONNX Runtime, without PyTorch or a GPU.
 
 ## See it working
 
@@ -78,11 +71,34 @@ uv run --locked --no-dev scripts/onnx_camera.py --config config/onnx.local.yml
 uv run --locked --no-dev scripts/onnx_camera.py --config config/onnx.local.yml --max-frames 10
 ```
 
-One device per camera appears in Home Assistant with person/vehicle presence,
-count entities and a snapshot camera. Sparse JPEGs over MQTT are the default;
-RTSP output and local file-backed recording are optional. Two-frame track confirmation and configurable presence holds
-reduce flickering; counts remain instantaneous. Configuration and model files
-with local settings/weights are ignored by Git.
+Home Assistant discovers one device per camera with presence sensors, counts
+and a snapshot camera. Two-frame confirmation and configurable presence
+holds reduce flicker. Counts reflect the current frame.
+
+### Raspberry Pi 5 starting settings
+
+The sample configuration starts at 2 FPS with MQTT snapshots. For the tested
+10 FPS setup, configure an [RTSP server](docs/images-and-rtsp.md#optional-mediamtx-on-the-pi),
+set `RTSP_PUBLISH_URL` and merge these settings into `config/onnx.local.yml`.
+Keep your camera source, camera ID and broker settings.
+
+```yaml
+preset: speed
+onnx_threads: 2
+max_fps: 10
+lpr:
+  enabled: false
+images:
+  transport: both
+  annotate: true
+  max_width: 640
+  interval_seconds: 1
+  rtsp_fps: 10
+```
+
+For MQTT alone, keep `images.transport: mqtt` and skip the RTSP server.
+The snapshot interval sets a minimum gap between JPEGs. Predictions can
+arrive more frequently.
 
 ## Guides
 
@@ -192,12 +208,56 @@ consensus, exact watchlist matching and cooldown prevent repeated plate triggers
 
 ## Benchmark
 
-The recorded inference-speed benchmarks were measured on a **Raspberry Pi 4
-Model B (4 GB)** running 64-bit Debian 13.6, with four ONNX Runtime CPU threads.
-They are short tests on a shared machine, not performance guarantees for every
-Pi or workload. The reported mAP scores were evaluated separately on the
-development computer using a small diagnostic dataset. See the
-[comparison table and test conditions](docs/experiments/README.md#latest-matched-comparison).
+### Live Raspberry Pi 5 performance
+
+**10 FPS with two ONNX threads** is a good starting point for simultaneous
+detection and preview. The Pi 5 delivered 599 consecutive MQTT predictions
+and 599 decoded RTSP frames in 60 seconds, using about 1.3 CPU cores for
+the camera process. Raising both targets to 15 FPS produced more detections.
+At 20 FPS the encoder repeated the latest annotated image between predictions,
+so the extra video frames did not translate into more detections.
+
+| Detection / RTSP target (FPS) | ONNX threads | Detection FPS | RTSP FPS | Camera CPU (cores) | Peak CPU temp |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 / 2 | 2 | 1.00 | 2.00 | 0.27 | 51.3°C |
+| 5 / 5 | 2 | 5.00 | 5.00 | 0.71 | 55.7°C |
+| **10 / 10** | **2** | **9.98** | **9.98** | **1.32** | **60.6°C** |
+| 15 / 15 | 2 | 14.55 | 14.95 | 1.92 | 65.0°C |
+| 20 / 20 | 2 | 14.28 | 19.93 | 1.96 | 65.6°C |
+| 20 / 20 | 4 | 14.90 | 19.88 | 2.64 | 68.3°C |
+
+At the 20 FPS target, [four threads](docs/experiments/pi5.md#two-versus-four-onnx-threads-at-20-fps)
+delivered 4.3% more predictions for 35% more camera CPU time. Even the
+fastest capture and detection took 53.1 ms, exceeding the 50 ms frame budget.
+
+Each [live test](docs/experiments/pi5.md#live-mqtt-and-rtsp-benchmark)
+used the Speed preset, a 640×480 USB webcam, annotated MQTT snapshots and
+H.264 RTSP, with plate recognition off. Each configuration ran once for
+60 seconds after warmup. The broker, server and readers ran on the Pi.
+No throttling was observed. Live scenes varied, and these tests exclude
+Wi-Fi delivery and Home Assistant playback.
+
+### Pi 5 compared with older boards
+
+On the same recordings, the Pi 5 ran Speed detection and tracking about
+**3.2× faster than the Pi 4**. The table shows median pipeline FPS over
+two runs with four detector threads and two plate-model threads. These
+tests exclude MQTT, media output and rate caps. The OCR workload uses a
+different recording and scans every frame.
+
+| Preset | Workload | Pi 5 (4 GB) | Pi 4 (4 GB) | Pi 3 (1 GB) |
+| --- | --- | ---: | ---: | ---: |
+| Speed | Detection + tracking | **14.06** | 4.33 | 1.49 |
+| Accuracy | Detection + tracking | **2.78** | 0.65 | 0.25 |
+| Speed | Detection + tracking + OCR | **6.76** | 1.75 | 0.56 |
+| Accuracy | Detection + tracking + OCR | **2.48** | 0.57 | 0.23 |
+
+The [Pi 3](docs/experiments/pi3.md) experienced undervoltage and throttling.
+Software versions and background workloads differed across boards. See the
+[Pi 5 measurements](docs/experiments/pi5.md) and [Pi 4 comparison](docs/experiments/README.md#latest-matched-comparison)
+for protocols and results.
+
+### Benchmark your own recording
 
 Use a representative recording to compare machines without opening a webcam or
 requiring an MQTT broker:
