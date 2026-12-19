@@ -216,6 +216,11 @@ With two detector threads, Speed reached **13.50 FPS** on the Pi 5 and
 **1.89 FPS** on the Pi 3 for detection and tracking. The Pi 3 live service
 uses two detector threads, a 1 FPS cap and plate scans every five seconds.
 
+In a separate [live Pi 5 test](docs/experiments/pi5.md#live-mqtt-and-rtsp-benchmark)
+using the Pi 3 production settings, local subscribers received 60 predictions,
+40 MQTT JPEGs and 120 RTSP frames in one minute at 640×480. The two-FPS
+preview repeats the latest one-FPS inference image.
+
 Use a representative recording to compare machines without opening a webcam or
 requiring an MQTT broker:
 

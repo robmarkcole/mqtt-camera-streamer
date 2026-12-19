@@ -59,3 +59,42 @@ so the FPS difference cannot isolate the cost of OCR. The benchmark excludes
 rate caps, MQTT, annotation, JPEG encoding, storage and RTSP. It measures
 short-run throughput. Live camera performance and model accuracy were
 outside the scope of this test.
+
+## Live MQTT and RTSP benchmark
+
+The Pi 5 sustained the [Pi 3 production settings](pi3-rtsp.md) for one minute
+after warmup with an Alcor USB webcam at 640×480 YUYV. Speed used two detector
+threads, tracking, a ten-second presence hold and a one-FPS cap. Plate
+recognition and disk storage were off.
+
+| Output | Received in 60 seconds | Rate | Verification |
+| --- | ---: | ---: | --- |
+| MQTT predictions | 60 | 1.00/s | Consecutive sequence numbers and 60 state messages |
+| MQTT annotated JPEGs | 40 | 0.67/s | All decoded at 640×480, longest gap 2.051 s |
+| RTSP H.264 | 120 | 2.00 FPS | 640×480, timestamps advanced by 0.5 s per frame |
+
+The encoder repeats the latest image between predictions. JPEG publication
+requires at least one second since the previous snapshot. At a one-FPS cap,
+variation in processing time can put a frame just inside that interval and
+defer the next JPEG until the following prediction.
+
+Capture and detection took 61.3 ms at the median and 79.0 ms at p95.
+The camera process averaged 26.8% of one CPU core, with a maximum sampled
+RSS of 234.9 MiB. These figures exclude the broker, server and test reader.
+The CPU peaked at 51.25°C and the fan reached 1,645 RPM. All 61 one-second
+health samples reported zero throttle flags.
+
+To repeat the test, use the same source revision as above and `deploy/pi.yml`
+with the webcam's stable device path, a dedicated camera ID, a local broker,
+`images.transport: both` and `images.max_width: 640`. Keep JPEG quality 80,
+a one-second snapshot interval and two-FPS RTSP. Start Mosquitto 2.0.21 and
+MediaMTX 1.21.4 on loopback with separate RTSP publisher and viewer accounts.
+Run `scripts/onnx_camera.py` with this configuration and subscribe to the
+camera's MQTT topics. After decoding at least six RTSP frames over TCP,
+count arrivals for 60 seconds and sample process CPU time and RSS once
+per second. The [measurement report](results/2026-12-19-pi5-rtsp.json)
+includes timing distributions and the individual server measurements.
+
+All readers ran on the Pi. This test excludes LAN delivery and Home Assistant
+playback. The Pi 3 record has only a point-in-time CPU sample under active
+throttling, so it cannot support a CPU speedup estimate.
