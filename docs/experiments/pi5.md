@@ -210,3 +210,35 @@ follow the 15 FPS protocol and set both `max_fps` and `images.rtsp_fps`
 to 20. The MQTT JPEG interval stayed at one second. The fan reached
 3,451 RPM and all 61 health samples showed zero throttle flags. Readers
 ran locally on the Pi, excluding Wi-Fi and Home Assistant delivery.
+
+## Two versus four ONNX threads at 20 FPS
+
+The [four-thread run](results/2026-12-19-pi5-rtsp-20fps-4t.json) delivered
+4.3% more predictions than the [two-thread run](results/2026-12-19-pi5-rtsp-20fps.json)
+while using 35.1% more camera CPU time. Two threads remain a reasonable
+default when CPU headroom matters. Each configuration ran once for 60 seconds
+against a changing live scene, so the size of the gain may vary.
+
+| Measurement | Two threads | Four threads |
+| --- | ---: | ---: |
+| Predictions per second | 14.28 | 14.90 |
+| Decoded RTSP frames per second | 19.93 | 19.88 |
+| MQTT predictions / state messages | 857 / 857 | 894 / 894 |
+| MQTT JPEGs | 57 | 58 |
+| Decoded H.264 frames | 1,196 | 1,193 |
+| Median capture and detection | 61.1 ms | 57.6 ms |
+| RTSP arrival gap p95 | 55 ms | 92 ms |
+| Camera CPU, % of one core | 195.5% | 264.2% |
+| Camera maximum sampled RSS | 232.5 MiB | 234.8 MiB |
+| Peak CPU temperature | 65.55°C | 68.30°C |
+
+To reproduce, change only `onnx_threads` to 4 in the 20 FPS configuration
+above. The first reader connected before the RTSP path was available. On
+restart the test waited for 20 predictions before connecting the reader,
+then began timing after decoding at least six frames.
+
+All 894 capture and detection times exceeded 50 ms, with a minimum of
+53.1 ms. MQTT prediction numbers ran from 43 to 936 without gaps. RTSP
+presentation timestamps advanced by 50 ms even though local frame arrivals
+were less regular. The fan reached 5,069 RPM and all 61 samples reported
+zero throttle flags. Both tests used local readers on the Pi.

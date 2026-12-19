@@ -58,6 +58,7 @@ its mAP50–95 was slightly lower than FP32.
 | Pi 5 live detection and RTSP at 10 FPS with MQTT | [Comparison with 5 FPS](pi5.md#live-detection-and-rtsp-at-10-fps) | [10 FPS report](results/2026-12-19-pi5-rtsp-10fps.json) |
 | Pi 5 live detection and RTSP at 15 FPS with MQTT | [Comparison with 10 FPS](pi5.md#live-detection-and-rtsp-at-15-fps) | [15 FPS report](results/2026-12-19-pi5-rtsp-15fps.json) |
 | Pi 5 live detection and RTSP at 20 FPS with MQTT | [Comparison with 15 FPS](pi5.md#live-detection-and-rtsp-at-20-fps) | [20 FPS report](results/2026-12-19-pi5-rtsp-20fps.json) |
+| Pi 5 live MQTT and RTSP at 20 FPS with four ONNX threads | [Thread comparison](pi5.md#two-versus-four-onnx-threads-at-20-fps) | [Four-thread report](results/2026-12-19-pi5-rtsp-20fps-4t.json) |
 | Pi 3 production MQTT + RTSP preview, with plate recognition off | [Simultaneous RTSP/MQTT validation](pi3-rtsp.md) | [RTSP report](results/2026-11-22-pi3-rtsp.json) |
 
 Raw reports retain model/checkpoint/calibration hashes, software versions,
