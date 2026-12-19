@@ -222,7 +222,9 @@ using the Pi 3 production settings, local subscribers received 60 predictions,
 preview repeats the latest one-FPS inference image. With [both rates set to
 5 FPS](docs/experiments/pi5.md#live-detection-and-rtsp-at-5-fps), the Pi 5
 delivered 300 consecutive MQTT predictions, 56 JPEGs and 300 decoded RTSP
-frames in one minute.
+frames in one minute. At [10 FPS](docs/experiments/pi5.md#live-detection-and-rtsp-at-10-fps),
+the one-minute counts rose to 599 consecutive predictions, 59 JPEGs and
+599 decoded frames.
 
 Use a representative recording to compare machines without opening a webcam or
 requiring an MQTT broker:

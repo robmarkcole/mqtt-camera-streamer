@@ -125,3 +125,29 @@ does not establish that raising the cap reduces processing time.
 The [5 FPS report](results/2026-12-19-pi5-rtsp-5fps.json) measures local
 delivery. It does not establish that every encoded frame shows a distinct
 prediction or that Home Assistant can sustain this rate over Wi-Fi.
+
+## Live detection and RTSP at 10 FPS
+
+With MQTT enabled, the local reader received **599 consecutive predictions
+and 599 decoded H.264 frames in 60 seconds**, or 9.98 FPS for each stream.
+Both counts were one below the nominal 600. Prediction sequence numbers
+ran from 30 through 628 without gaps. Video presentation timestamps advanced
+by 100 ms throughout, with a maximum arrival gap of 146 ms.
+
+| Measurement | 5 FPS | 10 FPS |
+| --- | ---: | ---: |
+| MQTT predictions / state messages | 300 / 300 | 599 / 599 |
+| MQTT JPEGs | 56 | 59 |
+| Longest JPEG gap | 1.221 s | 1.101 s |
+| Decoded H.264 frames | 300 | 599 |
+| Capture and detection p95 | 61.7 ms | 59.3 ms |
+| Camera CPU, % of one core | 71.2% | 132.1% |
+| Camera maximum sampled RSS | 229.9 MiB | 232.4 MiB |
+| Peak CPU temperature | 55.65°C | 60.60°C |
+
+To reproduce the [10 FPS run](results/2026-12-19-pi5-rtsp-10fps.json),
+follow the 5 FPS protocol above and set both `max_fps` and
+`images.rtsp_fps` to 10. The one-second JPEG interval stayed in place.
+The camera process used about 1.32 CPU cores on average. The fan peaked
+at 3,269 RPM and all 61 samples showed zero throttle flags. This short
+loopback test measures local delivery and excludes Wi-Fi and Home Assistant.
