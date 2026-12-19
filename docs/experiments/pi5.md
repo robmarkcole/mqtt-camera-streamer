@@ -151,3 +151,32 @@ follow the 5 FPS protocol above and set both `max_fps` and
 The camera process used about 1.32 CPU cores on average. The fan peaked
 at 3,269 RPM and all 61 samples showed zero throttle flags. This short
 loopback test measures local delivery and excludes Wi-Fi and Home Assistant.
+
+## Live detection and RTSP at 15 FPS
+
+The Pi 5 delivered **14.55 predictions/s and 14.95 decoded RTSP frames/s**
+over 60 seconds. The local MQTT reader received consecutive predictions
+39 through 911. Detection fell 27 predictions short of the 900 target, with
+no gaps in the received sequence. RTSP presentation timestamps advanced by
+1/15 second throughout. The encoder can reuse the latest annotated image,
+so the higher video rate does not imply a new prediction for every frame.
+
+| Measurement | 10 FPS target | 15 FPS target |
+| --- | ---: | ---: |
+| MQTT predictions / state messages | 599 / 599 | 873 / 873 |
+| MQTT JPEGs | 59 | 58 |
+| Decoded H.264 frames | 599 | 897 |
+| Capture and detection p95 | 59.3 ms | 62.8 ms |
+| Camera CPU, % of one core | 132.1% | 191.9% |
+| Camera maximum sampled RSS | 232.4 MiB | 232.6 MiB |
+| Peak CPU temperature | 60.60°C | 65.00°C |
+
+At 15 FPS each iteration has 66.7 ms. Capture and detection alone took
+59.9 ms at the median, leaving about 6.8 ms for tracking, publishing and
+media work on the main thread. The fan reached 3,432 RPM and all 61 samples
+reported zero throttle flags.
+
+To repeat the [15 FPS run](results/2026-12-19-pi5-rtsp-15fps.json), use
+the 10 FPS protocol with both `max_fps` and `images.rtsp_fps` set to 15.
+The MQTT JPEG interval remained one second. The run used local readers
+and did not measure sustained Wi-Fi or Home Assistant delivery.
