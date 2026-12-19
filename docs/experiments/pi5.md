@@ -98,3 +98,30 @@ includes timing distributions and the individual server measurements.
 All readers ran on the Pi. This test excludes LAN delivery and Home Assistant
 playback. The Pi 3 record has only a point-in-time CPU sample under active
 throttling, so it cannot support a CPU speedup estimate.
+
+## Live detection and RTSP at 5 FPS
+
+With MQTT enabled, the Pi 5 delivered **300 consecutive predictions and 300
+decoded RTSP frames in 60 seconds**. To repeat this run, follow the live
+protocol above and change only `max_fps` and `images.rtsp_fps` to 5.
+The MQTT snapshot interval stayed at one second.
+
+| Measurement | 1 FPS detection, 2 FPS RTSP | 5 FPS detection, 5 FPS RTSP |
+| --- | ---: | ---: |
+| MQTT predictions / state messages | 60 / 60 | 300 / 300 |
+| MQTT JPEGs | 40 | 56 |
+| Longest JPEG gap | 2.051 s | 1.221 s |
+| Decoded H.264 frames | 120 | 300 |
+| Capture and detection p95 | 79.0 ms | 61.7 ms |
+| Camera CPU, % of one core | 26.8% | 71.2% |
+| Camera maximum sampled RSS | 234.9 MiB | 229.9 MiB |
+| Peak CPU temperature | 51.25°C | 55.65°C |
+
+RTSP presentation timestamps advanced by 200 ms per frame. The longest
+observed arrival gap was 246 ms. All 61 health samples showed zero throttle
+flags. The two runs used a live scene at different times, so the lower p95
+does not establish that raising the cap reduces processing time.
+
+The [5 FPS report](results/2026-12-19-pi5-rtsp-5fps.json) measures local
+delivery. It does not establish that every encoded frame shows a distinct
+prediction or that Home Assistant can sustain this rate over Wi-Fi.

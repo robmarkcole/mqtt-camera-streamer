@@ -219,7 +219,10 @@ uses two detector threads, a 1 FPS cap and plate scans every five seconds.
 In a separate [live Pi 5 test](docs/experiments/pi5.md#live-mqtt-and-rtsp-benchmark)
 using the Pi 3 production settings, local subscribers received 60 predictions,
 40 MQTT JPEGs and 120 RTSP frames in one minute at 640×480. The two-FPS
-preview repeats the latest one-FPS inference image.
+preview repeats the latest one-FPS inference image. With [both rates set to
+5 FPS](docs/experiments/pi5.md#live-detection-and-rtsp-at-5-fps), the Pi 5
+delivered 300 consecutive MQTT predictions, 56 JPEGs and 300 decoded RTSP
+frames in one minute.
 
 Use a representative recording to compare machines without opening a webcam or
 requiring an MQTT broker:
