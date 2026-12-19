@@ -1,0 +1,86 @@
+{
+  "start_utc": "2026-12-19T15:30:30.411383+00:00",
+  "duration_seconds": 60,
+  "revision": "5536f434d1e9beee368085f68f629ff95ccd21d7",
+  "hardware": "Raspberry Pi 5 Model B Rev 1.2, 4 GB, Alcor USB webcam",
+  "config": {
+    "base": "deploy/pi.yml",
+    "capture": "640x480 YUYV",
+    "preset": "speed",
+    "onnx_threads": 2,
+    "max_fps": 1,
+    "tracking": true,
+    "hold_seconds": 10,
+    "lpr": false,
+    "storage": false,
+    "transport": "both",
+    "annotate": true,
+    "interval_seconds": 1,
+    "jpeg_quality": 80,
+    "max_width": 640,
+    "rtsp_fps": 2
+  },
+  "scope": "Local Mosquitto 2.0.21 and authenticated MediaMTX 1.21.4 over loopback TCP. Reader on Pi. No Home Assistant or LAN delivery test.",
+  "mqtt": {
+    "predictions": 60,
+    "states": 60,
+    "sequence_gaps": 0,
+    "processing_ms": {
+      "p50": 61.3,
+      "p95": 79.03,
+      "max": 83.8
+    },
+    "prediction_interval_s": {
+      "p50": 1.0,
+      "p95": 1.02,
+      "max": 1.024
+    },
+    "jpeg_count": 40,
+    "jpeg_size": "640x480",
+    "jpeg_interval_s": {
+      "p50": 1.954,
+      "p95": 2.01,
+      "max": 2.051
+    },
+    "jpeg_bytes": 1169618
+  },
+  "rtsp": {
+    "decoded_frames": 120,
+    "codec": "H.264",
+    "size": "640x480",
+    "arrival_interval_s": {
+      "p50": 0.5,
+      "p95": 0.541,
+      "max": 0.547
+    },
+    "pts_interval_s": {
+      "p50": 0.5,
+      "p95": 0.5,
+      "max": 0.5
+    },
+    "pts_span_s": 59.5,
+    "monotonic_pts": true
+  },
+  "processes": {
+    "broker": {
+      "mean_cpu_percent_one_core": 0.05,
+      "max_sampled_rss_mib": 7.6
+    },
+    "rtsp": {
+      "mean_cpu_percent_one_core": 0.23,
+      "max_sampled_rss_mib": 41.0
+    },
+    "camera": {
+      "mean_cpu_percent_one_core": 26.77,
+      "max_sampled_rss_mib": 234.9
+    }
+  },
+  "health": {
+    "samples": 61,
+    "max_temp_c": 51.25,
+    "max_fan_rpm": 1645,
+    "flags": [
+      "throttled=0x0"
+    ]
+  }
+}
