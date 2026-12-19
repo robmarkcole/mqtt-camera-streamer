@@ -226,6 +226,7 @@ RTSP can repeat the latest annotated image between predictions.
 | [5 / 5](docs/experiments/pi5.md#live-detection-and-rtsp-at-5-fps) | 300 | 56 | 300 |
 | [10 / 10](docs/experiments/pi5.md#live-detection-and-rtsp-at-10-fps) | 599 | 59 | 599 |
 | [15 / 15](docs/experiments/pi5.md#live-detection-and-rtsp-at-15-fps) | 873 | 58 | 897 |
+| [20 / 20](docs/experiments/pi5.md#live-detection-and-rtsp-at-20-fps) | 857 | 57 | 1,196 |
 
 Use a representative recording to compare machines without opening a webcam or
 requiring an MQTT broker:
